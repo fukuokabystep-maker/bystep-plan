@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>バイ・ステップ 事業計画書 2026年4月</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --navy:    #0b1c35;
+    --navy2:   #132240;
+    --navy3:   #1a2e50;
+    --gold:    #c9a84c;
+    --gold2:   #e8c96e;
+    --cream:   #f5f0e8;
+    --accent:  #3d8bcd;
+    --green:   #2e9e6b;
+    --red:     #c0392b;
+    --text:    #e8e4dc;
+    --muted:   #8a9bb5;
+    --border:  rgba(201,168,76,0.2);
+    --card-bg: rgba(255,255,255,0.04);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--navy);
+    color: var(--text);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── 背景装飾 ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 10% 20%, rgba(201,168,76,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 90% 80%, rgba(61,139,205,0.07) 0%, transparent 60%);
+    pointer-events: none; z-index: 0;
+  }
+
+  /* ── ヘッダー ── */
+  header {
+    position: relative; z-index: 10;
+    padding: 52px 60px 40px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(11,28,53,0.9) 0%, transparent 100%);
+  }
+  .header-label {
+    font-size: 11px; letter-spacing: .2em;
+    color: var(--gold); text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  header h1 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 32px; font-weight: 700;
+    letter-spacing: .04em;
+    color: var(--cream);
+    line-height: 1.3;
+  }
+  header h1 span { color: var(--gold); }
+  .header-sub {
+    margin-top: 8px; font-size: 13px;
+    color: var(--muted); letter-spacing: .05em;
+  }
+  .header-meta {
+    margin-top: 24px;
+    display: flex; gap: 32px; flex-wrap: wrap;
+  }
+  .meta-chip {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    font-size: 12px; color: var(--muted);
+    background: var(--card-bg);
+  }
+  .meta-chip strong { color: var(--gold); font-size: 13px; }
+
+  /* ── タブナビ ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(11,28,53,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; overflow-x: auto;
+    padding: 0 60px;
+  }
+  nav::-webkit-scrollbar { height: 2px; }
+  nav::-webkit-scrollbar-track { background: transparent; }
+  nav::-webkit-scrollbar-thumb { background: var(--gold); }
+  .tab-btn {
+    flex-shrink: 0;
+    padding: 16px 20px;
+    background: none; border: none; cursor: pointer;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 12px; letter-spacing: .06em;
+    color: var(--muted);
+    position: relative;
+    transition: color .25s;
+    white-space: nowrap;
+  }
+  .tab-btn::after {
+    content: ''; position: absolute;
+    bottom: 0; left: 0; right: 0; height: 2px;
+    background: var(--gold);
+    transform: scaleX(0); transition: transform .25s;
+  }
+  .tab-btn.active { color: var(--gold); }
+  .tab-btn.active::after { transform: scaleX(1); }
+  .tab-btn:hover { color: var(--cream); }
+
+  /* ── メインコンテンツ ── */
+  main { position: relative; z-index: 1; }
+  .section { display: none; padding: 48px 60px 64px; }
+  .section.active { display: block; animation: fadeUp .4s ease; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 22px; font-weight: 600;
+    color: var(--cream); letter-spacing: .06em;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-title::before {
+    content: '';
+    display: inline-block; width: 4px; height: 22px;
+    background: linear-gradient(180deg, var(--gold), var(--gold2));
+    border-radius: 2px;
+  }
+
+  /* ── グリッド ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+  @media(max-width: 900px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    header, nav, .section { padding-left: 20px; padding-right: 20px; }
+  }
+
+  /* ── KPIカード ── */
+  .kpi-row {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    margin-bottom: 32px;
+  }
+  @media(max-width: 900px) { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
+
+  .kpi-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px 22px;
+    position: relative; overflow: hidden;
+  }
+  .kpi-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+  .kpi-label { font-size: 11px; color: var(--muted); letter-spacing: .1em; margin-bottom: 8px; }
+  .kpi-value {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 28px; font-weight: 700;
+    color: var(--cream); line-height: 1;
+  }
+  .kpi-value.green { color: var(--green); }
+  .kpi-value.gold  { color: var(--gold2); }
+  .kpi-value.red   { color: #e74c3c; }
+  .kpi-unit { font-size: 13px; margin-left: 4px; color: var(--muted); }
+  .kpi-sub  { font-size: 11px; color: var(--muted); margin-top: 6px; }
+
+  /* ── テーブル ── */
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%; border-collapse: collapse;
+    font-size: 13px;
+  }
+  thead th {
+    background: var(--navy3);
+    padding: 12px 16px;
+    text-align: left; font-weight: 500;
+    font-size: 11px; letter-spacing: .1em;
+    color: var(--gold); border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  thead th:first-child { border-radius: 4px 0 0 0; }
+  thead th:last-child  { border-radius: 0 4px 0 0; }
+  tbody tr {
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    transition: background .15s;
+  }
+  tbody tr:hover { background: rgba(255,255,255,0.04); }
+  tbody tr.subtotal td { background: rgba(46,158,107,0.1); font-weight: 700; }
+  tbody tr.total td {
+    background: rgba(201,168,76,0.12);
+    color: var(--gold2); font-weight: 700;
+    font-size: 14px;
+  }
+  tbody td {
+    padding: 12px 16px; color: var(--text);
+    vertical-align: middle;
+  }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.center { text-align: center; }
+  td.label { font-weight: 500; color: var(--cream); }
+  td.muted { color: var(--muted); font-size: 12px; }
+
+  .badge {
+    display: inline-block; padding: 3px 10px; border-radius: 20px;
+    font-size: 11px; font-weight: 500; letter-spacing: .05em;
+  }
+  .badge-green { background: rgba(46,158,107,.2); color: #5bce95; border: 1px solid rgba(46,158,107,.3); }
+  .badge-gold  { background: rgba(201,168,76,.2); color: var(--gold2); border: 1px solid rgba(201,168,76,.3); }
+  .badge-blue  { background: rgba(61,139,205,.2); color: #7fc3f5; border: 1px solid rgba(61,139,205,.3); }
+  .badge-red   { background: rgba(192,57,43,.2); color: #f1948a; border: 1px solid rgba(192,57,43,.3); }
+
+  /* ── カード ── */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 24px 28px;
+  }
+  .card-title {
+    font-size: 12px; letter-spacing: .12em;
+    color: var(--gold); text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .card-title::before {
+    content: '';
+    display: inline-block; width: 16px; height: 1px;
+    background: var(--gold);
+  }
+
+  /* ── チャートコンテナ ── */
+  .chart-wrap {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 24px;
+    position: relative;
+  }
+  .chart-title {
+    font-size: 11px; letter-spacing: .12em;
+    color: var(--muted); text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  /* ── 警告バナー ── */
+  .alert {
+    padding: 14px 20px; border-radius: 4px;
+    font-size: 13px; display: flex; align-items: center; gap: 10px;
+    margin: 16px 0;
+  }
+  .alert-warn {
+    background: rgba(192,57,43,.1);
+    border: 1px solid rgba(192,57,43,.3);
+    color: #f1948a;
+  }
+  .alert-info {
+    background: rgba(61,139,205,.1);
+    border: 1px solid rgba(61,139,205,.3);
+    color: #7fc3f5;
+  }
+  .alert-success {
+    background: rgba(46,158,107,.1);
+    border: 1px solid rgba(46,158,107,.3);
+    color: #5bce95;
+  }
+
+  /* ── 分割線ラベル ── */
+  .divider-label {
+    display: flex; align-items: center; gap: 12px;
+    margin: 28px 0 16px;
+    font-size: 12px; letter-spacing: .1em; color: var(--gold);
+  }
+  .divider-label::before, .divider-label::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+
+  /* ── 注釈 ── */
+  .note {
+    font-size: 11px; color: var(--muted); margin-top: 16px;
+    padding-left: 12px; border-left: 2px solid var(--border);
+    line-height: 1.8;
+  }
+
+  /* ── スタッフカード ── */
+  .staff-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px; margin-bottom: 32px;
+  }
+  .staff-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 22px;
+    position: relative;
+  }
+  .staff-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; width: 3px; bottom: 0;
+    background: linear-gradient(180deg, var(--gold), var(--accent));
+    border-radius: 4px 0 0 4px;
+  }
+  .staff-role {
+    font-size: 11px; letter-spacing: .08em; color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .staff-name {
+    font-size: 14px; font-weight: 600; color: var(--cream);
+    margin-bottom: 10px;
+  }
+  .staff-mission {
+    font-size: 12px; color: var(--muted); margin-bottom: 12px; line-height: 1.8;
+  }
+  .staff-clients {
+    font-size: 11px; color: var(--accent); margin-bottom: 8px;
+  }
+  .staff-salary {
+    font-size: 12px; color: var(--gold2); font-weight: 500;
+  }
+
+  /* ── ロードマップ ── */
+  .roadmap { position: relative; padding-left: 32px; }
+  .roadmap::before {
+    content: ''; position: absolute;
+    left: 11px; top: 8px; bottom: 8px; width: 2px;
+    background: linear-gradient(180deg, var(--gold), var(--accent), var(--border));
+  }
+  .roadmap-item {
+    position: relative; margin-bottom: 24px;
+    padding: 18px 20px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+  }
+  .roadmap-item::before {
+    content: ''; position: absolute;
+    left: -23px; top: 50%; transform: translateY(-50%);
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,168,76,.2);
+  }
+  .roadmap-phase {
+    font-size: 11px; color: var(--gold); letter-spacing: .1em;
+    margin-bottom: 4px;
+  }
+  .roadmap-role {
+    font-size: 15px; font-weight: 600; color: var(--cream);
+    margin-bottom: 4px;
+  }
+  .roadmap-timing { font-size: 12px; color: var(--muted); }
+  .roadmap-note   { font-size: 12px; color: var(--accent); margin-top: 6px; }
+
+  /* ── PT ゲージ ── */
+  .pt-gauge {
+    background: rgba(255,255,255,0.06);
+    border-radius: 3px; height: 8px;
+    margin-top: 8px; overflow: hidden;
+  }
+  .pt-bar {
+    height: 100%; border-radius: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold2));
+    transition: width 1s cubic-bezier(.4,0,.2,1);
+  }
+
+  /* ── 評価バリュエーション ── */
+  .valuation-total {
+    text-align: center; padding: 32px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 4px; margin-bottom: 24px;
+    position: relative; overflow: hidden;
+  }
+  .valuation-total::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(201,168,76,.06) 0%, transparent 70%);
+  }
+  .val-label { font-size: 12px; letter-spacing: .12em; color: var(--muted); margin-bottom: 8px; }
+  .val-amount {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 52px; font-weight: 700;
+    color: var(--gold2); letter-spacing: .02em;
+    line-height: 1;
+  }
+  .val-unit { font-size: 18px; color: var(--muted); margin-left: 8px; }
+  .val-sub { font-size: 12px; color: var(--muted); margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-label">投資家向け事業計画書 — 機密資料</div>
+  <h1><span>バイ・ステップ</span> 法人化 事業計画書</h1>
+  <div class="header-sub">住宅特化型マーケティング組織 — 2026年4月版</div>
+  <div class="header-meta">
+    <div class="meta-chip">作成日 <strong>2026年4月</strong></div>
+    <div class="meta-chip">月間売上目標 <strong>685万円</strong></div>
+    <div class="meta-chip">月間純利益 <strong>291.5万円</strong></div>
+    <div class="meta-chip">初期投資 <strong>3,000万円</strong></div>
+    <div class="meta-chip">回収期間 <strong>約10.3ヶ月</strong></div>
+  </div>
+</header>
+
+<nav id="mainNav">
+  <button class="tab-btn active" onclick="showTab('s1')">収支シミュレーション</button>
+  <button class="tab-btn"        onclick="showTab('s2')">投資計画・ROI</button>
+  <button class="tab-btn"        onclick="showTab('s3')">リソース管理（PT制）</button>
+  <button class="tab-btn"        onclick="showTab('s4')">企業価値評価</button>
+  <button class="tab-btn"        onclick="showTab('s5')">要員計画</button>
+</nav>
+
+<main>
+
+<!-- ══════════════════ SHEET 1 ══════════════════ -->
+<section id="s1" class="section active">
+  <div class="section-title">収支シミュレーション（月次）</div>
+
+  <div class="kpi-row">
+    <div class="kpi-card">
+      <div class="kpi-label">月間売上合計</div>
+      <div class="kpi-value gold counter" data-target="685">0</div>
+      <div class="kpi-unit">万円</div>
+      <div class="kpi-sub">クライアント19社</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">月間支出合計</div>
+      <div class="kpi-value red counter" data-target="393" data-decimal=".5">0</div>
+      <div class="kpi-unit">万円</div>
+      <div class="kpi-sub">人件費・固定費含む</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">月間純利益</div>
+      <div class="kpi-value green counter" data-target="291" data-decimal=".5">0</div>
+      <div class="kpi-unit">万円</div>
+      <div class="kpi-sub">税引前概算値</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">年間純利益（×12）</div>
+      <div class="kpi-value gold counter" data-target="3498">0</div>
+      <div class="kpi-unit">万円</div>
+      <div class="kpi-sub">フル稼働想定</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <div class="divider-label">■ 売上（Revenue）</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>区分</th>
+              <th>内訳・説明</th>
+              <th class="num">月額（万円）</th>
+              <th class="center">社数</th>
+              <th class="num">単価（万円）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="label">チェックハウス受託</td>
+              <td class="muted">本部・加盟店の統括運用</td>
+              <td class="num"><strong>350</strong></td>
+              <td class="center">1</td>
+              <td class="num">350</td>
+            </tr>
+            <tr>
+              <td class="label">上位プラン（YouTube込）</td>
+              <td class="muted">広告費20%ルール適用</td>
+              <td class="num"><strong>135</strong></td>
+              <td class="center">3</td>
+              <td class="num">45</td>
+            </tr>
+            <tr>
+              <td class="label">中位プラン（標準）</td>
+              <td class="muted">標準運用パッケージ</td>
+              <td class="num"><strong>100</strong></td>
+              <td class="center">5</td>
+              <td class="num">20</td>
+            </tr>
+            <tr>
+              <td class="label">下位プラン（チャット）</td>
+              <td class="muted">チャットサポート型</td>
+              <td class="num"><strong>100</strong></td>
+              <td class="center">10</td>
+              <td class="num">10</td>
+            </tr>
+            <tr class="total">
+              <td colspan="2" class="label">売上合計</td>
+              <td class="num">685万円</td>
+              <td class="center">19</td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="divider-label">■ 支出（Cost）</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>区分</th>
+              <th>内訳・説明</th>
+              <th class="num">月額（万円）</th>
+              <th class="center">人数</th>
+              <th class="num">1人当たり</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="label">役員報酬（本人）</td>
+              <td class="muted">社保等15%込み</td>
+              <td class="num">115</td>
+              <td class="center">1</td>
+              <td class="num">115万円</td>
+            </tr>
+            <tr>
+              <td class="label">社員給与（4名）</td>
+              <td class="muted">平均37.5万×4名＋社保等15%</td>
+              <td class="num">172.5</td>
+              <td class="center">4</td>
+              <td class="num">43.1万円</td>
+            </tr>
+            <tr>
+              <td class="label">固定費</td>
+              <td class="muted">事務所賃料・水道光熱費等</td>
+              <td class="num">30</td>
+              <td class="center">—</td>
+              <td class="num">—</td>
+            </tr>
+            <tr>
+              <td class="label">広告宣伝費</td>
+              <td class="muted">自社ブランディング・採用広告</td>
+              <td class="num">50</td>
+              <td class="center">—</td>
+              <td class="num">—</td>
+            </tr>
+            <tr>
+              <td class="label">諸経費</td>
+              <td class="muted">ツール・通信・交通・消耗品等</td>
+              <td class="num">26</td>
+              <td class="center">—</td>
+              <td class="num">—</td>
+            </tr>
+            <tr class="total">
+              <td colspan="2" class="label">支出合計</td>
+              <td class="num">393.5万円</td>
+              <td class="center">5名</td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        ※ 役員報酬・社員給与は社会保険料事業主負担（約15%）を含む。<br>
+        ※ 利益は税引前概算値。
+      </div>
+    </div>
+
+    <div>
+      <div class="chart-wrap" style="margin-bottom: 24px;">
+        <div class="chart-title">売上・支出・利益 比較</div>
+        <canvas id="profitChart" height="220"></canvas>
+      </div>
+      <div class="chart-wrap">
+        <div class="chart-title">売上構成</div>
+        <canvas id="revenueChart" height="200"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════ SHEET 2 ══════════════════ -->
+<section id="s2" class="section">
+  <div class="section-title">投資計画と ROI</div>
+
+  <div class="kpi-row">
+    <div class="kpi-card">
+      <div class="kpi-label">初期投資総額</div>
+      <div class="kpi-value gold">3,000<span class="kpi-unit">万円</span></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">年間純利益</div>
+      <div class="kpi-value green">3,498<span class="kpi-unit">万円</span></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">投資回収期間</div>
+      <div class="kpi-value gold">約10.3<span class="kpi-unit">ヶ月</span></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">ROI（1年後）</div>
+      <div class="kpi-value green">+16.6<span class="kpi-unit">%</span></div>
+      <div class="kpi-sub">税引前概算値</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <div class="divider-label">■ 投資内訳（初期投資：3,000万円）</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>投資項目</th>
+              <th>内容・目的</th>
+              <th class="num">金額（万円）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="label">採用活動費</td>
+              <td class="muted">精鋭4名の獲得（人材紹介・選考・入社一時金）</td>
+              <td class="num">400</td>
+            </tr>
+            <tr>
+              <td class="label">自社広告宣伝費</td>
+              <td class="muted">ブランド構築・SNS広告・採用広告・展示会</td>
+              <td class="num">600</td>
+            </tr>
+            <tr>
+              <td class="label">環境・設備投資</td>
+              <td class="muted">事務所賃貸保証金・AI機材・PC・ソフトウェア</td>
+              <td class="num">500</td>
+            </tr>
+            <tr>
+              <td class="label">運転資金（バッファ）</td>
+              <td class="muted">固定費4ヶ月分（月約375万×4）</td>
+              <td class="num">1,500</td>
+            </tr>
+            <tr class="total">
+              <td colspan="2" class="label">投資総額</td>
+              <td class="num">3,000万円</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="divider-label">■ ROI シミュレーション</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>指標</th>
+              <th>算式・根拠</th>
+              <th class="num">値</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="label">年間純利益</td>
+              <td class="muted">月間純利益 291.5万円 × 12ヶ月</td>
+              <td class="num"><strong style="color:var(--green)">3,498万円</strong></td>
+            </tr>
+            <tr>
+              <td class="label">投資回収期間（月）</td>
+              <td class="muted">投資総額 ÷ 月間純利益</td>
+              <td class="num"><strong style="color:var(--gold2)">約10.3ヶ月</strong></td>
+            </tr>
+            <tr>
+              <td class="label">ROI（1年後）</td>
+              <td class="muted">（年間利益 − 投資額）÷ 投資額</td>
+              <td class="num"><strong style="color:var(--green)">+16.6%</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        ※ 投資回収期間は約10ヶ月を想定。年間ROIは約16.6%（税引前）。<br>
+        ※ 事業フル稼働後の試算値。
+      </div>
+    </div>
+
+    <div>
+      <div class="chart-wrap">
+        <div class="chart-title">投資内訳</div>
+        <canvas id="investChart" height="280"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════ SHEET 3 ══════════════════ -->
+<section id="s3" class="section">
+  <div class="section-title">リソース管理（PT制）— 24PT フル稼働マップ</div>
+
+  <div class="alert alert-warn">
+    ⚠ 現状 24.5 PT：キャパシティ上限（24 PT）をわずかに超過。次期採用後に 30 PT へ拡張予定。
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <div class="divider-label">■ PT管理ルール</div>
+      <div class="table-wrap" style="margin-bottom: 24px;">
+        <table>
+          <thead>
+            <tr>
+              <th>区分</th>
+              <th>内容</th>
+              <th class="num">割当</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="label">PT総量</td>
+              <td class="muted">1人 12 PT × 営業担当 2名</td>
+              <td class="num">合計 24 PT</td>
+            </tr>
+            <tr>
+              <td class="label">上位プラン（YouTube込）</td>
+              <td class="muted">高工数：映像制作・詳細分析対応</td>
+              <td class="num">1.5 PT / 社</td>
+            </tr>
+            <tr>
+              <td class="label">中位プラン（標準）</td>
+              <td class="muted">標準運用：広告管理・月次レポ</td>
+              <td class="num">1.0 PT / 社</td>
+            </tr>
+            <tr>
+              <td class="label">下位プラン（チャット）</td>
+              <td class="muted">軽量運用：チャット対応中心</td>
+              <td class="num">0.5 PT / 社</td>
+            </tr>
+            <tr>
+              <td class="label">CH受託</td>
+              <td class="muted">本部・加盟店統括＋戦略会議対応</td>
+              <td class="num" style="color:var(--red)">10.0 PT（固定）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="divider-label">■ PT内訳（現状）</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>区分</th>
+              <th class="center">社数</th>
+              <th class="num">PT/社</th>
+              <th class="num">小計PT</th>
+              <th class="num">割合</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="label">CH受託（固定）</td>
+              <td class="center">—</td>
+              <td class="num">—</td>
+              <td class="num" style="color:var(--red)">10.0 PT</td>
+              <td class="num">40.8%</td>
+            </tr>
+            <tr>
+              <td class="label">上位プラン（3社）</td>
+              <td class="center">3</td>
+              <td class="num">1.5</td>
+              <td class="num">4.5 PT</td>
+              <td class="num">18.4%</td>
+            </tr>
+            <tr>
+              <td class="label">中位プラン（5社）</td>
+              <td class="center">5</td>
+              <td class="num">1.0</td>
+              <td class="num">5.0 PT</td>
+              <td class="num">20.4%</td>
+            </tr>
+            <tr>
+              <td class="label">下位プラン（10社）</td>
+              <td class="center">10</td>
+              <td class="num">0.5</td>
+              <td class="num">5.0 PT</td>
+              <td class="num">20.4%</td>
+            </tr>
+            <tr class="total">
+              <td colspan="3" class="label">合計（フル稼働）</td>
+              <td class="num" style="color:var(--red)">24.5 PT</td>
+              <td class="num">102.1%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="margin-top: 20px;">
+        <div style="margin-bottom: 12px; font-size: 12px; color: var(--muted);">稼働率ゲージ</div>
+        <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 4px;">
+          <span>0 PT</span><span style="color:var(--red)">24.5 / 24 PT (102.1%)</span>
+        </div>
+        <div class="pt-gauge">
+          <div class="pt-bar" style="width: 102.1%; background: linear-gradient(90deg, var(--green), var(--red));"></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="chart-wrap">
+        <div class="chart-title">PT割り当て内訳</div>
+        <canvas id="ptChart" height="300"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════ SHEET 4 ══════════════════ -->
+<section id="s4" class="section">
+  <div class="section-title">企業価値評価・M&amp;A 譲渡価格算定</div>
+
+  <div class="valuation-total">
+    <div class="val-label">バイ・ステップ 事業譲渡 総合評価額</div>
+    <div class="val-amount">1,500<span class="val-unit">万円</span></div>
+    <div class="val-sub">収益マルチプル ＋ トラクション ＋ アクハイア価値の総合勘案</div>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <div class="divider-label">■ 譲渡価格内訳</div>
+      <div class="table-wrap" style="margin-bottom: 24px;">
+        <table>
+          <thead>
+            <tr>
+              <th>項目</th>
+              <th>内容</th>
+              <th class="num">金額（万円）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="total">
+              <td class="label">譲渡価格（総額）</td>
+              <td class="muted">バイ・ステップ 個人事業の事業譲渡総額</td>
+              <td class="num">1,500</td>
+            </tr>
+            <tr>
+              <td style="padding-left: 32px;" class="label">　うち：負債清算</td>
+              <td class="muted">個人事業にかかる借入・未払等の清算費用</td>
+              <td class="num">500</td>
+            </tr>
+            <tr>
+              <td style="padding-left: 32px;" class="label">　うち：創業者譲渡益</td>
+              <td class="muted">ブランド・ノウハウ・顧客基盤・人材の対価</td>
+              <td class="num" style="color:var(--green)">1,000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="divider-label">■ 算定根拠（バリュエーション）</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>算定手法</th>
+              <th>内容・根拠</th>
+              <th class="num">評価</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="label">収益マルチプル法</td>
+              <td class="muted">今期見込み利益 400万円 × 評価倍率 2.5倍 = 1,000万円</td>
+              <td class="num"><span class="badge badge-gold">1,000万円</span></td>
+            </tr>
+            <tr>
+              <td class="label">トラクション加算</td>
+              <td class="muted">昨年売上 50万円 → 今年 1,500万円。<br>急成長率（30倍）を価値として評価</td>
+              <td class="num"><span class="badge badge-blue">定性評価</span></td>
+            </tr>
+            <tr>
+              <td class="label">アクハイア評価</td>
+              <td class="muted">代表＋スタッフ 2名（経験5年以上）の<br>人材獲得コスト相当額</td>
+              <td class="num"><span class="badge badge-blue">定性評価</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note" style="margin-top: 20px;">
+        ※ 本評価はスタートアップバリュエーション手法に基づく概算値。<br>
+        ※ 最終譲渡価格は両者協議のうえ決定。
+      </div>
+    </div>
+
+    <div>
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="card-title">成長トラクション</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 8px;">
+          <div style="text-align: center; padding: 20px;">
+            <div style="font-size: 11px; color: var(--muted); margin-bottom: 6px;">昨年売上</div>
+            <div style="font-size: 32px; font-weight: 700; color: var(--muted); font-family: 'Noto Serif JP', serif;">50<span style="font-size: 16px;">万円</span></div>
+          </div>
+          <div style="text-align: center; padding: 20px;">
+            <div style="font-size: 11px; color: var(--muted); margin-bottom: 6px;">今年見込み</div>
+            <div style="font-size: 32px; font-weight: 700; color: var(--gold2); font-family: 'Noto Serif JP', serif;">1,500<span style="font-size: 16px;">万円</span></div>
+          </div>
+        </div>
+        <div style="text-align: center; padding: 12px; background: rgba(201,168,76,.08); border-radius: 4px; border: 1px solid var(--border);">
+          <span style="font-size: 24px; font-weight: 700; color: var(--gold2);">30倍</span>
+          <span style="font-size: 13px; color: var(--muted); margin-left: 8px;">前年比成長率</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">キャッシュフロー見通し</div>
+        <canvas id="cfChart" height="180"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════ SHEET 5 ══════════════════ -->
+<section id="s5" class="section">
+  <div class="section-title">要員計画 — 5名体制・役割とミッション</div>
+
+  <div class="staff-grid">
+    <div class="staff-card">
+      <div class="staff-role">代表（CEO / ストラテジスト）</div>
+      <div class="staff-name">本人（福岡）</div>
+      <div class="staff-mission">事業戦略・新規営業・M&amp;A管理・CH本部との折衝・全体KPI管理</div>
+      <div class="staff-clients">CH受託（全体統括）・上位クライアント担当</div>
+      <div class="staff-salary">役員報酬 100万円（社保込 約115万円）</div>
+    </div>
+    <div class="staff-card">
+      <div class="staff-role">アカウントマネージャー①（AM / シニア）</div>
+      <div class="staff-name">採用予定（経験3〜5年）</div>
+      <div class="staff-mission">担当クライアントの運用・レポーティング・改善提案・クリエイティブ管理</div>
+      <div class="staff-clients">上位2社・中位3社（計 6PT相当）</div>
+      <div class="staff-salary">月給 42.5万円（社保込 約49万円）</div>
+    </div>
+    <div class="staff-card">
+      <div class="staff-role">アカウントマネージャー②（AM / ミドル）</div>
+      <div class="staff-name">採用予定（経験1〜3年）</div>
+      <div class="staff-mission">担当クライアントの運用・月次レポ作成・データ分析補助</div>
+      <div class="staff-clients">中位2社・下位8社（計 6PT相当）</div>
+      <div class="staff-salary">月給 35万円（社保込 約40万円）</div>
+    </div>
+    <div class="staff-card">
+      <div class="staff-role">エディター（クリエイティブ担当）</div>
+      <div class="staff-name">採用予定（デザイン/映像経験者）</div>
+      <div class="staff-mission">広告クリエイティブ制作・バナー/動画編集・LP修正・ブランドデザイン管理</div>
+      <div class="staff-clients">全クライアント共通（CH本部含む）</div>
+      <div class="staff-salary">月給 35万円（社保込 約40万円）</div>
+    </div>
+    <div class="staff-card">
+      <div class="staff-role">運用事務（オペレーション）</div>
+      <div class="staff-name">採用予定（未経験歓迎）</div>
+      <div class="staff-mission">請求管理・スケジュール調整・レポートデータ整理・各種ツール管理・庶務</div>
+      <div class="staff-clients">全クライアント共通（事務サポート全般）</div>
+      <div class="staff-salary">月給 27.5万円（社保込 約31万円）</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <div class="divider-label">■ 採用ロードマップ</div>
+      <div class="roadmap">
+        <div class="roadmap-item">
+          <div class="roadmap-phase">Phase 1 — 最優先 ★★★</div>
+          <div class="roadmap-role">AM①（シニア）</div>
+          <div class="roadmap-timing">2026年4〜5月</div>
+          <div class="roadmap-note">即戦力：CH受託の現場共同管理</div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-phase">Phase 2 — 最優先 ★★★</div>
+          <div class="roadmap-role">エディター</div>
+          <div class="roadmap-timing">2026年5〜6月</div>
+          <div class="roadmap-note">クリエイティブ内製化・CH本部対応</div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-phase">Phase 3 — 優先 ★★</div>
+          <div class="roadmap-role">AM②（ミドル）</div>
+          <div class="roadmap-timing">2026年6〜7月</div>
+          <div class="roadmap-note">中位・下位クライアント引継ぎ</div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-phase">Phase 4 — 通常 ★</div>
+          <div class="roadmap-role">運用事務</div>
+          <div class="roadmap-timing">2026年8〜9月</div>
+          <div class="roadmap-note">事業安定後の庶務体制確立</div>
+        </div>
+      </div>
+
+      <div class="note">
+        ※ 採用時期は事業進捗・グループ参画後の組織体制に応じて調整。<br>
+        ※ 人材紹介活用時（想定料率35%）は採用活動費から支出。
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="card-title">人件費サマリー</div>
+        <canvas id="staffChart" height="200"></canvas>
+      </div>
+      <div style="margin-top: 20px; padding: 20px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 4px; text-align: center;">
+        <div style="font-size: 11px; color: var(--muted); margin-bottom: 6px;">人件費合計（社保込）</div>
+        <div style="font-size: 28px; font-weight: 700; color: var(--gold2); font-family: 'Noto Serif JP', serif;">月額 約 287.5万円</div>
+        <div style="font-size: 13px; color: var(--muted); margin-top: 4px;">年額 約 3,450万円</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* ── タブ切り替え ── */
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const idx = ['s1','s2','s3','s4','s5'].indexOf(id);
+  document.querySelectorAll('.tab-btn')[idx].classList.add('active');
+  initCharts(id);
+}
+
+/* ── カウンターアニメーション ── */
+function animateCounters() {
+  document.querySelectorAll('.counter').forEach(el => {
+    const target = parseFloat(el.dataset.target);
+    const decimal = el.dataset.decimal || '';
+    let current = 0;
+    const step = target / 60;
+    const timer = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = Math.floor(current).toLocaleString() + decimal;
+      if (current >= target) clearInterval(timer);
+    }, 16);
+  });
+}
+
+/* ── Chart.js グローバル設定 ── */
+Chart.defaults.color = '#8a9bb5';
+Chart.defaults.font.family = "'Noto Sans JP', sans-serif";
+const GOLD = '#c9a84c', GOLD2 = '#e8c96e', NAVY3 = '#1a2e50',
+      GREEN = '#2e9e6b', RED = '#c0392b', BLUE = '#3d8bcd',
+      MUTED = '#8a9bb5';
+
+let charts = {};
+
+function initCharts(tab) {
+  if (tab === 's1' && !charts.s1) {
+    charts.s1 = true;
+
+    // 収支グラフ
+    new Chart(document.getElementById('profitChart'), {
+      type: 'bar',
+      data: {
+        labels: ['売上', '支出', '純利益'],
+        datasets: [{
+          data: [685, 393.5, 291.5],
+          backgroundColor: [
+            'rgba(201,168,76,.8)', 'rgba(192,57,43,.7)', 'rgba(46,158,107,.8)'
+          ],
+          borderColor: [GOLD, RED, GREEN],
+          borderWidth: 1, borderRadius: 3,
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false },
+          tooltip: { callbacks: { label: ctx => ` ${ctx.raw}万円` } }
+        },
+        scales: {
+          x: { grid: { color: 'rgba(255,255,255,0.05)' }, border: { color: 'rgba(255,255,255,.1)' } },
+          y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { callback: v => v + '万' },
+               border: { color: 'rgba(255,255,255,.1)' } }
+        }
+      }
+    });
+
+    // 売上構成
+    new Chart(document.getElementById('revenueChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['チェックハウス受託', '上位プラン(3社)', '中位プラン(5社)', '下位プラン(10社)'],
+        datasets: [{
+          data: [350, 135, 100, 100],
+          backgroundColor: [GOLD, BLUE, GREEN, '#7f8c8d'],
+          borderColor: NAVY3, borderWidth: 2,
+        }]
+      },
+      options: {
+        responsive: true, cutout: '65%',
+        plugins: {
+          legend: { position: 'bottom', labels: { padding: 16, font: { size: 11 } } },
+          tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${ctx.raw}万円 (${Math.round(ctx.raw/685*100)}%)` } }
+        }
+      }
+    });
+  }
+
+  if (tab === 's2' && !charts.s2) {
+    charts.s2 = true;
+
+    // 投資内訳
+    new Chart(document.getElementById('investChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['採用活動費', '自社広告宣伝費', '環境・設備投資', '運転資金（バッファ）'],
+        datasets: [{
+          data: [400, 600, 500, 1500],
+          backgroundColor: [BLUE, GOLD, GREEN, '#7f8c8d'],
+          borderColor: NAVY3, borderWidth: 2,
+        }]
+      },
+      options: {
+        responsive: true, cutout: '60%',
+        plugins: {
+          legend: { position: 'bottom', labels: { padding: 16, font: { size: 11 } } },
+          tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${ctx.raw}万円 (${Math.round(ctx.raw/3000*100)}%)` } }
+        }
+      }
+    });
+
+    // キャッシュフロー
+    new Chart(document.getElementById('cfChart'), {
+      type: 'line',
+      data: {
+        labels: ['0','1','2','3','4','5','6','7','8','9','10','11','12'],
+        datasets: [{
+          label: '累積CF（万円）',
+          data: [-3000,-2708,-2417,-2125,-1834,-1542,-1250,-959,-667,-376,-84,207,499],
+          borderColor: GOLD2, backgroundColor: 'rgba(201,168,76,.08)',
+          fill: true, tension: .4, pointRadius: 3, borderWidth: 2,
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { display: false },
+          tooltip: { callbacks: { label: ctx => ` ${ctx.raw}万円` } }
+        },
+        scales: {
+          x: { grid: { color: 'rgba(255,255,255,0.05)' }, title: { display: true, text: 'ヶ月後', color: MUTED } },
+          y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { callback: v => v + '万' } }
+        }
+      }
+    });
+  }
+
+  if (tab === 's3' && !charts.s3) {
+    charts.s3 = true;
+    new Chart(document.getElementById('ptChart'), {
+      type: 'bar',
+      data: {
+        labels: ['CH受託', '上位3社', '中位5社', '下位10社'],
+        datasets: [{
+          label: 'PT数',
+          data: [10, 4.5, 5, 5],
+          backgroundColor: [RED+'cc', BLUE+'cc', GOLD+'cc', GREEN+'cc'],
+          borderColor: [RED, BLUE, GOLD, GREEN],
+          borderWidth: 1, borderRadius: 4,
+        }]
+      },
+      options: {
+        responsive: true, indexAxis: 'y',
+        plugins: {
+          legend: { display: false },
+          tooltip: { callbacks: { label: ctx => ` ${ctx.raw} PT` } }
+        },
+        scales: {
+          x: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { callback: v => v + ' PT' },
+               max: 12 },
+          y: { grid: { color: 'rgba(255,255,255,0.05)' } }
+        }
+      }
+    });
+  }
+
+  if (tab === 's5' && !charts.s5) {
+    charts.s5 = true;
+    new Chart(document.getElementById('staffChart'), {
+      type: 'bar',
+      data: {
+        labels: ['代表', 'AM①', 'AM②', 'エディター', '運用事務'],
+        datasets: [{
+          label: '月額報酬（万円、社保込）',
+          data: [115, 49, 40, 40, 31],
+          backgroundColor: [GOLD+'bb', BLUE+'bb', GREEN+'bb', '#9b59b6bb', MUTED+'bb'],
+          borderWidth: 0, borderRadius: 4,
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { display: false },
+          tooltip: { callbacks: { label: ctx => ` 約${ctx.raw}万円（社保込）` } }
+        },
+        scales: {
+          x: { grid: { color: 'rgba(255,255,255,0.05)' } },
+          y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { callback: v => v + '万' } }
+        }
+      }
+    });
+  }
+}
+
+// 初期化
+window.addEventListener('load', () => {
+  animateCounters();
+  initCharts('s1');
+});
+</script>
+
+</body>
+</html>
